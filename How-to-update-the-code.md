@@ -104,3 +104,15 @@ An expression contains three important attributes: `object_`, `method` and `args
 * `<method>(<args>)` if `object_` is `None`.
 
 Therefore, as in our case we want to parse `buff.active_uas.stack` as `ActiveUAs()`, we want to define `self.object_` as `None`, `self.method` as `Method("ActiveUAs")` and `self.args` as `[]` (i.e. no argument).
+
+Finally, once the decorator is properly defined, all we have to do is tell the parser to apply it to the `stack` method of the `Buff` class: for that, we simply have to add
+
+```py
+{
+    'class_name': 'Buff',
+    'method': 'stack',
+    'decorator': affliction_active_uas_stack,
+},
+```
+
+in the `DECORATORS` `dict` under the `WARLOCK` key.
